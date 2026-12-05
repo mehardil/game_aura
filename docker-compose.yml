@@ -1,0 +1,14 @@
+services:
+  gameaura:
+    build:
+      context: .
+      args:
+        VITE_JAZZCASH_PAYMENT_URL: ${VITE_JAZZCASH_PAYMENT_URL:-}
+        VITE_WHATSAPP_NUMBER: ${VITE_WHATSAPP_NUMBER:-923001234567}
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://gameaura.pk}
+        VITE_DEFAULT_TRAILER_ID: ${VITE_DEFAULT_TRAILER_ID:-}
+    image: gameaura:latest
+    container_name: gameaura
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
