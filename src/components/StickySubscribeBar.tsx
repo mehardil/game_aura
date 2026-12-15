@@ -45,7 +45,7 @@ export function StickySubscribeBar() {
               <p className="text-[10px] text-ink-faint">JazzCash · cancel anytime</p>
             </div>
             <Link
-              to="/pricing"
+              to="/landing"
               className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-neon-gradient px-4 text-[12px] font-bold text-[#08060f] shadow-glow"
             >
               <Sparkles className="h-3.5 w-3.5" />

@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from '@/components/Layout'
 
@@ -12,6 +12,7 @@ const PaymentFailed = lazy(() => import('@/pages/PaymentFailed'))
 const Login = lazy(() => import('@/pages/Login'))
 const Signup = lazy(() => import('@/pages/Signup'))
 const Dashboard = lazy(() => import('@/pages/Dashboard'))
+const Landing = lazy(() => import('@/pages/Landing'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 export default function App() {
@@ -24,6 +25,14 @@ export default function App() {
 
   return (
     <Routes>
+      <Route
+        path="landing"
+        element={
+          <Suspense fallback={null}>
+            <Landing />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="games" element={<Games />} />

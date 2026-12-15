@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext'
 import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/Button'
 import { Magnetic } from '@/components/ui/Magnetic'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 import { cn } from '@/utils/cn'
 
 export function Navbar() {
@@ -26,12 +27,7 @@ export function Navbar() {
     setMenuOpen(false)
   }, [location.pathname, location.hash])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
+  useBodyScrollLock(menuOpen)
 
   const isActive = (to: string) =>
     to.startsWith('/#') ? false : location.pathname === to || location.pathname.startsWith(`${to}/`)
@@ -174,7 +170,7 @@ export function Navbar() {
                 transition={{ delay: 0.34 }}
                 className="mt-8 space-y-3"
               >
-                <Button to="/pricing" fullWidth size="lg" onClick={() => setMenuOpen(false)}>
+                <Button to="/landing" fullWidth size="lg" onClick={() => setMenuOpen(false)}>
                   <Sparkles className="h-4 w-4" /> Start subscription — Rs 800/mo
                 </Button>
                 {isAuthenticated ? (

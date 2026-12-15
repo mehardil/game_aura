@@ -10,6 +10,11 @@ export interface CheckoutInput {
   mobile: string
 }
 
+export interface QuickCheckoutInput {
+  planId: PlanId
+  mobile: string
+}
+
 export interface VerifyInput {
   mobile: string
   transactionId: string
@@ -96,6 +101,38 @@ export const paymentService = {
       demo: !siteConfig.jazzcashUrl,
       orderId: this.getPendingOrder()?.orderId,
     }
+  },
+
+  /**
+   * One-field checkout used by the fast /landing page: the number is all we ask
+   * for up front, matching the carrier-billing flow. Name and email can be
+   * collected after activation from the dashboard.
+   */
+  async startQuickCheckout(input: QuickCheckoutInput): Promise<{ status: 'redirect' | 'demo'; order: PendingOrder }> {
+    const plan = planById(input.planId)
+    const mobile = normalizeMobile(input.mobile)
+    if (!isValidPkMobile(mobile)) {
+      throw new Error('Enter a valid JazzCash number (e.g. 0300 1234567).')
+    }
+
+    const order: PendingOrder = {
+      orderId: `GA-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 900 + 100)}`,
+      planId: plan.id,
+      name: '',
+      email: '',
+      mobile,
+      amount: plan.price,
+      createdAt: new Date().toISOString(),
+    }
+    storage.session.set(KEYS.pendingOrder, order)
+    await sleep(300)
+
+    if (siteConfig.jazzcashUrl) {
+      window.location.assign(siteConfig.jazzcashUrl)
+      return { status: 'redirect', order }
+    }
+
+    return { status: 'demo', order }
   },
 
   supportLink: (orderId?: string) =>

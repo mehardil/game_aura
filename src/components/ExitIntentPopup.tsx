@@ -1,5 +1,4 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
 import { Gift, Sparkles } from 'lucide-react'
 import { useExitIntent } from '@/hooks/useExitIntent'
 import { Modal } from '@/components/ui/Modal'
@@ -15,15 +14,6 @@ export function ExitIntentPopup() {
     allowedPaths.includes(location.pathname) || location.pathname.startsWith('/game/')
   const { open, close } = useExitIntent(enabled)
   const featured = dailyPool[0] ?? freeFallbackGames[0]
-
-  useEffect(() => {
-    if (open) {
-      const previous = document.body.style.overflow
-      return () => {
-        document.body.style.overflow = previous
-      }
-    }
-  }, [open])
 
   return (
     <Modal open={open} onClose={close} size="md" className="overflow-hidden">

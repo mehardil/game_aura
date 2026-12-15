@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { cn } from '@/utils/cn'
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock'
 
 interface ModalProps {
   open: boolean
@@ -36,18 +37,17 @@ export function Modal({
   const descId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
 
+  useBodyScrollLock(open)
+
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
     }
     document.addEventListener('keydown', onKey)
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     const timer = window.setTimeout(() => closeRef.current?.focus(), 80)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = previous
       window.clearTimeout(timer)
     }
   }, [open, onClose])

@@ -29,7 +29,7 @@ export function Layout() {
   }, [location.pathname, location.hash])
 
   return (
-    <div className="relative min-h-screen overflow-clip">
+    <div className="relative min-h-screen overflow-x-clip">
       <BackgroundFX />
       <ScrollProgress />
 

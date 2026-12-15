@@ -19,6 +19,7 @@ const columns = [
   {
     title: 'Account',
     links: [
+      { label: 'Quick subscribe', to: '/landing' },
       { label: 'Pricing', to: '/pricing' },
       { label: 'Checkout', to: '/checkout' },
       { label: 'Dashboard', to: '/dashboard' },
